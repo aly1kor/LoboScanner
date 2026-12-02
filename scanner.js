@@ -410,9 +410,12 @@ function showParticipant(person) {
     nameDiv.textContent =
         person.name || "";
 
-    regidDiv.textContent =
-        "Registration : " +
-        (person.regid || "");
+regidDiv.textContent =
+    "Registration : " +
+    (person.regid || "") +
+    (person.checked
+        ? " · " + (person.bands ?? 0)
+        : "");
 
 const adultCount = Number(person.adults) || 0;
 
