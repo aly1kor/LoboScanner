@@ -456,8 +456,14 @@ childrenDiv.textContent = childCount;
     }
 
 
-    bandsDiv.textContent =
-        person.bands ?? 0;
+// Show bands only for participants awaiting check-in
+if (person.checked) {
+    bandsDiv.textContent = "";
+    bandsDiv.parentElement.style.display = "none";
+} else {
+    bandsDiv.textContent = person.bands ?? 0;
+    bandsDiv.parentElement.style.display = "";
+}
 
 
     // -------------------------------------------------
